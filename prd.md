@@ -331,7 +331,42 @@ react-debug-agent-lab/
 - Keep the intentionally vulnerable code in the demo copy, and never deploy it publicly.
 - Protect the deployed API with authentication and rate limits.
 - Set AWS and LLM budget limits.
-- Disclose that the bugs were intentionally created and that AI helped produce any evaluated output.
+- Disclose that the bugs were intentionally created.
+- Include the AI acknowledgement below in the final report.
+
+### AI acknowledgement in the final report
+
+On day 7, the written report includes a short statement of how AI was used. Check the application or journal instructions first. Some universities require declaring any AI use in application materials, such as research proposals and writing samples.
+
+**Spelling and grammar.** Many journal policies do not require disclosing basic spelling or grammar checks. Include one short sentence anyway. It shows integrity, and it avoids doubt if an AI-text detector flags the writing. Name the tool that was actually used.
+
+```text
+Generative AI (ChatGPT) was used only for spelling and grammar correction. All ideas, analysis, and text are the author's own.
+```
+
+**Figures.**
+
+| Figure type | Rule |
+|---|---|
+| Results and data plots (charts, tables, metrics) | Never generate these with AI. They come from the project code and data, for example ggplot2 or matplotlib. An AI-generated result is a research integrity problem. |
+| Architecture or method diagrams (agent pipeline, system design) | Draw these in draw.io, Excalidraw, TikZ, or Mermaid. AI may help write the Mermaid or TikZ source. The author designs the content. |
+| Decorative or illustrative images | Leave them out. They look unprofessional in academic writing. |
+
+If an AI image is used anyway, label it in the caption ("Generated with …") and mention it in the AI statement.
+
+**AI-assisted coding.** Using AI to write code is part of the research process, so declare it. In work on AI agents, that disclosure is a strength when it shows good judgement:
+
+- Say what was the author's and what the AI did: "I designed the agent architecture and evaluation; implementation was AI-assisted."
+- Say how the code was checked: tests, manual review, and reproducible results.
+- Publish the code on GitHub with a README and dependency files (`requirements.txt`, `package.json`, or `renv`), so a reviewer can see that it runs.
+- Understand every part of the code. Interviewers will ask why something was implemented a certain way, and what happens in a given case. Failing to explain the code is the risk that matters.
+- Treat AI-assisted coding as part of the method. Noting where it helped and where it failed is a finding in its own right.
+
+Name the tools that were actually used, and replace the placeholder with the repository URL:
+
+```text
+Code was developed with AI assistance (Claude Code / GitHub Copilot). The author designed the system architecture, experiments, and evaluation; all generated code was reviewed, tested, and validated by the author. Source code is available at [GitHub URL].
+```
 
 ## 11. Limitations
 
@@ -354,7 +389,7 @@ react-debug-agent-lab/
 | **4** | Experiment runner, LangSmith tracing, blinded scoring sheet and setup test |
 | **5** | Main run of all 54 experiments |
 | **6** | Human scoring, fix checks, failure analysis and AWS demo deployment |
-| **7** | README, written report, demo video and final cleanup |
+| **7** | README, written report with the AI acknowledgement in Section 10, demo video and final cleanup |
 
 **If time runs short:** reduce the runs to 2 per condition, for 36 in total. Remove the deployed frontend before removing the evaluation.
 
@@ -367,7 +402,7 @@ react-debug-agent-lab/
 - Scoring rubric, blinded scores and failure analysis
 - Results table
 - Deployed AWS demo
-- Short report or Medium article
+- Short report or Medium article, including the AI acknowledgement in Section 10
 - 3-minute demo video
 
 ## 14. Acceptance criteria
@@ -382,6 +417,7 @@ The project is complete when:
 - [ ] Repository tools are verified to read only the deployed commit and allowed files.
 - [ ] All completed runs are scored without showing the condition.
 - [ ] Results include the measures in Section 7 and the limitations in Section 11.
+- [ ] The written report includes the AI acknowledgement in Section 10.
 - [ ] The AWS demo returns a diagnosis for a sample error.
 - [ ] Another developer can reproduce the experiment using the README and their own API keys.
 
